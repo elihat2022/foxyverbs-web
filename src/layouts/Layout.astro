@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 const title = 'Foxy Verbs';
 const description =
 	'Aprende 135 verbos irregulares en inglés con flashcards ilustradas y audio de pronunciación.';
@@ -15,6 +16,7 @@ const ogImage = new URL('/og.jpg', Astro.site ?? Astro.url);
 		<link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
+		<Font cssVariable="--font-nunito" preload />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 
@@ -36,8 +38,10 @@ const ogImage = new URL('/og.jpg', Astro.site ?? Astro.url);
 <style>
 	html,
 	body {
+		background: #f7f9fe;
 		margin: 0;
 		width: 100%;
 		height: 100%;
+		font-family: var(--font-nunito), system-ui, sans-serif;
 	}
 </style>

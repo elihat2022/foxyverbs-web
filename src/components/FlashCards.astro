@@ -1,11 +1,24 @@
 ---
 import { getCollection } from "astro:content";
 import VerbCard from "./VerbCard.astro";
-import { ChevronLeft, ChevronRight } from "@lucide/astro";
+
+import { ChevronLeft, ChevronRight, Shuffle } from "@lucide/astro";
 const verbs = await getCollection("verbs");
 ---
 
 <div id="flashcards">
+  <div class="top">
+    <button id="shuffle" type="button">
+      <Shuffle size={20} />
+      Mezclar
+    </button>
+
+    <span id="counter">1 de {verbs.length}</span>
+    <div class="track">
+      <div id="bar"></div>
+    </div>
+  </div>
+
   <button id="prev" type="button" aria-label="Verbo anterior">
     <ChevronLeft size={28} />
   </button>
@@ -21,20 +34,40 @@ const verbs = await getCollection("verbs");
   <button id="next" type="button" aria-label="Verbo siguiente">
     <ChevronRight size={28} />
   </button>
-
-  <span id="counter">1 / {verbs.length}</span>
 </div>
 <script>
-  const slides = document.querySelectorAll<HTMLElement>("#flashcards .slide");
+  const slides = [
+  ...document.querySelectorAll<HTMLElement>("#flashcards .slide"),
+];
   const counter = document.querySelector("#counter")!;
+  const bar = document.querySelector<HTMLElement>("#bar")!;
+
   let current = 0;
 
   function show(index: number) {
     slides[current].hidden = true;
     current = (index + slides.length) % slides.length;
     slides[current].hidden = false;
-    counter.textContent = `${current + 1} / ${slides.length}`;
+    updateProgress();
+    preload();
   }
+
+  function updateProgress() {
+    counter.textContent = `${current + 1} de ${slides.length}`;
+    bar.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+  function shuffle() {
+    slides[current].hidden = true;
+
+    for (let i = slides.length - 1; i > current; i--) {
+      const j = current + Math.floor(Math.random() * (i - current + 1));
+      [slides[i], slides[j]] = [slides[j], slides[i]];
+    }
+
+    show(current);
+  }
+
+  document.querySelector("#shuffle")!.addEventListener("click", shuffle);
 
   document
     .querySelector("#prev")!
@@ -80,6 +113,7 @@ const verbs = await getCollection("verbs");
     }
   }
   preload();
+  updateProgress();
 </script>
 
 <style>
@@ -87,8 +121,8 @@ const verbs = await getCollection("verbs");
     display: grid;
     grid-template-columns: auto minmax(0, 400px) auto;
     grid-template-areas:
-      "prev deck    next"
-      ".    counter .";
+      "top  top  top"
+      "prev deck next";
     justify-content: center;
     align-items: center;
     gap: 20px 32px;
@@ -101,15 +135,36 @@ const verbs = await getCollection("verbs");
     grid-area: deck;
   }
   #next {
-    grid-area: next;
+  grid-area: next;
+  justify-self: end;
+}
+  .top {
+    grid-area: top;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
   }
   #counter {
-    grid-area: counter;
-    text-align: center;
-    color: #475467;
-    font-weight: 600;
+    color: #1c284c;
+    font-weight: 900;
   }
-  button {
+  .track {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 99px;
+    background: #e2e8f7;
+    overflow: hidden;
+  }
+  #bar {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #e8590c;
+    transition: width 0.3s ease;
+  }
+  #prev,
+  #next {
     display: grid;
     place-items: center;
     width: 56px;
@@ -126,19 +181,39 @@ const verbs = await getCollection("verbs");
       color 0.2s,
       transform 0.15s;
   }
-  button:hover {
+  #prev:hover,
+  #next:hover {
     background: #0b5cff;
     color: white;
   }
-  button:active {
+  #prev:active,
+  #next:active {
     transform: scale(0.93);
+  }
+
+  #shuffle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: #586788;
+    font: inherit;
+    font-weight: 850;
+    cursor: pointer;
+  }
+  #shuffle:hover {
+    color: #e8590c;
   }
 
   @media (max-width: 600px) {
     #flashcards {
       grid-template-areas:
-        "deck deck    deck"
-        "prev counter next";
+        "top  top  top"
+        "deck deck deck"
+        "prev .    next";
     }
   }
 </style>

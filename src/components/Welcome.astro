@@ -1,27 +1,25 @@
 ---
-import background from "../assets/background.svg";
+import { Image } from "astro:assets";
+import icon from "../assets/icon.jpg";
 import Flashcards from "./FlashCards.astro";
 ---
 
-<img id="background" src={background.src} alt="" />
+
 <main>
 	<header>
-		<h1>Foxy Verbs</h1>
+		<div class="brand">
+			<Image src={icon} alt="" width={48} height={48} densities={[1, 2, 3]} loading="eager" />
+			<h1>Foxy Verbs</h1>
+		</div>
 		<p>135 verbos irregulares en inglés</p>
 	</header>
 	<Flashcards />
 </main>
 
 <style>
-	#background {
-		position: fixed;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
-	}
+	
 	main {
+
 		display: grid;
 		grid-template-rows: auto 1fr;
 		align-items: center;
@@ -29,22 +27,32 @@ import Flashcards from "./FlashCards.astro";
 		min-height: 100vh;
 		padding: 20px 24px;
 		box-sizing: border-box;
-		font-family: Inter, system-ui, sans-serif;
+
 	}
 	header {
 		display: flex;
 		justify-content: space-between;
-		align-items: baseline;
+		align-items: center;
 		gap: 16px;
 	}
 	header p {
 		margin: 0;
 		color: #475467;
 	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	.brand img {
+		border-radius: 12px;
+	}
 	h1 {
 		margin: 0;
 		font-size: 1.5rem;
-		color: #e8590c;
+		font-weight: 900;
+		color: black;
+		white-space: nowrap;
 	}
 	h1 span {
 		color: #e8590c;
@@ -54,6 +62,7 @@ import Flashcards from "./FlashCards.astro";
 		font-size: 1.05rem;
 		color: #475467;
 	}
+	
 
 	@media (max-width: 800px) {
 		main {
