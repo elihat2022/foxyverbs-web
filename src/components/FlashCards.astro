@@ -47,6 +47,39 @@ const verbs = await getCollection("verbs");
     if (e.key === "ArrowLeft") show(current - 1);
     if (e.key === "ArrowRight") show(current + 1);
   });
+
+  const deck = document.querySelector<HTMLElement>("#flashcards")!;
+  let startX = 0;
+  let startY = 0;
+
+  deck.addEventListener(
+    "touchstart",
+    (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+
+  deck.addEventListener("touchend", (e) => {
+    const moveX = e.changedTouches[0].clientX - startX;
+    const moveY = e.changedTouches[0].clientY - startY;
+
+    // Ignora toques cortos y el scroll vertical
+    if (Math.abs(moveX) < 50 || Math.abs(moveX) < Math.abs(moveY)) return;
+
+    if (moveX < 0) show(current + 1);
+    else show(current - 1);
+  });
+  // Precarga las imágenes de los verbos anterior y siguiente
+  function preload() {
+    for (const i of [current - 1, current + 1]) {
+      const slide = slides[(i + slides.length) % slides.length];
+      const img = slide.querySelector("img");
+      if (img) img.loading = "eager";
+    }
+  }
+  preload();
 </script>
 
 <style>
