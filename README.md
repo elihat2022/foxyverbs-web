@@ -1,5 +1,5 @@
 # FoxyVerbs
-Flashcards para aprender verbos irregulares en Inglés
+Flashcards para aprender verbos irregulares en inglés
 
 **[Ver demo](https://foxyverbs.elihat.com)**
 
@@ -8,8 +8,8 @@ Flashcards para aprender verbos irregulares en Inglés
 
 ## Funciones
 - 135 verbos irregulares en inglés.
-- Pasado simple y participio de cada verbo
-- Incluye audio de pronunciación
+- Pasado simple y participio de cada verbo.
+- Incluye audio de pronunciación.
 
 ## Tecnologías
 - Astro y TypeScript
@@ -17,11 +17,11 @@ Flashcards para aprender verbos irregulares en Inglés
 - Lucide
 - Cloudflare Workers
 
-## Deciciones técnicas
+## Decisiones técnicas
 Se utilizó ContentCollections en lugar de importar los datos json directamente.
 Se utiliza Zod para el esquema y valida los datos de cada verbo.
 
-Imagenes optimizadas al compilar. Se convierten las imagenes en WebP.
+Imágenes optimizadas al compilar. Se convierten las imagenes en WebP.
 
 
 ## Cómo ejecutarlo
@@ -37,7 +37,7 @@ pnpm dev
 
 ## Contexto
 
-Foxyverbs nacio de mi necesidad personal para aprender los verbos irregulares en inglés. En un pricipio se creo la aplicacion en Flutter, sin ambargo esta version web reutiliza sus datos e imágenes.
+Foxyverbs nació de mi necesidad personal para aprender los verbos irregulares en inglés. En un principio se creó la aplicación en Flutter, sin embargo, esta version web reutiliza sus datos e imágenes.
 
 ## Autor
 
