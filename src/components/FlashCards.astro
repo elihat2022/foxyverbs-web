@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import VerbCard from "./VerbCard.astro";
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+const verbs = await getCollection("verbs");
+---
+
+<div id="flashcards">
+  <button id="prev" type="button" aria-label="Verbo anterior">
+    <ChevronLeft size={28} />
+  </button>
+
+  <div class="deck">
+    {verbs.map((verb, i) => (
+      <div class="slide" hidden={i !== 0}>
+        <VerbCard id={verb.id} {...verb.data} />
+      </div>
+    ))}
+  </div>
+
+  <button id="next" type="button" aria-label="Verbo siguiente">
+    <ChevronRight size={28} />
+  </button>
+
+  <span id="counter">1 / {verbs.length}</span>
+</div>
+<script>
+  const slides = document.querySelectorAll<HTMLElement>("#flashcards .slide");
+  const counter = document.querySelector("#counter")!;
+  let current = 0;
+
+  function show(index: number) {
+    slides[current].hidden = true;
+    current = (index + slides.length) % slides.length;
+    slides[current].hidden = false;
+    counter.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  document
+    .querySelector("#prev")!
+    .addEventListener("click", () => show(current - 1));
+  document
+    .querySelector("#next")!
+    .addEventListener("click", () => show(current + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+</script>
+
+<style>
+  #flashcards {
+    display: grid;
+    grid-template-columns: auto minmax(0, 400px) auto;
+    grid-template-areas:
+      "prev deck    next"
+      ".    counter .";
+    justify-content: center;
+    align-items: center;
+    gap: 20px 32px;
+  }
+
+  #prev {
+    grid-area: prev;
+  }
+  .deck {
+    grid-area: deck;
+  }
+  #next {
+    grid-area: next;
+  }
+  #counter {
+    grid-area: counter;
+    text-align: center;
+    color: #475467;
+    font-weight: 600;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: #0b5cff;
+    box-shadow: 0 6px 20px rgb(0 60 90 / 0.12);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      transform 0.15s;
+  }
+  button:hover {
+    background: #0b5cff;
+    color: white;
+  }
+  button:active {
+    transform: scale(0.93);
+  }
+
+  @media (max-width: 600px) {
+    #flashcards {
+      grid-template-areas:
+        "deck deck    deck"
+        "prev counter next";
+    }
+  }
+</style>

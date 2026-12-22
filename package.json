@@ -1,5 +1,5 @@
 {
-  "name": "squalid-spiral",
+  "name": "foxyverbs-web",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@lucide/astro": "^1.94.0",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.1"
   }
 }

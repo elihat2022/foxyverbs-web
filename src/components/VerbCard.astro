@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { Volume2 } from '@lucide/astro';
+
+type Props = CollectionEntry<"verbs">["data"] & { id: string };
+const {
+    id,
+    base_form,
+    concept,
+    infinitive,
+    past_participle,
+    past_simple,
+    image,
+    audio,
+    example_base,
+    example_past_simple,
+    example_past_participle,
+} = Astro.props;
+---
+
+<article class="verb-card" id={id}>
+    <h2>{infinitive}</h2>
+    <Image class="picture" src={image} alt={base_form} width={400} />
+    <button class="play" type="button" data-audio={audio} aria-label={`Escuchar ${infinitive}`}>
+  <Volume2 size={28} />
+</button>
+    <dl class="forms">
+        <div>
+            <dt>Base Form</dt>
+            <dd>{base_form}</dd>
+        </div>
+        <div>
+            <dt>Past Simple</dt>
+            <dd>{past_simple}</dd>
+        </div>
+        <div>
+            <dt>Past Participle</dt>
+            <dd>{past_participle}</dd>
+        </div>
+    </dl>
+    <div class="info">
+        <h3>Concept:</h3>
+        <p>{concept}</p>
+        <h3>Examples:</h3>
+        <p>{example_base}</p>
+        <p>{example_past_simple}</p>
+        <p>{example_past_participle}</p>
+    </div>
+</article>
+
+<script>
+    const player = new Audio();
+
+    document.querySelectorAll<HTMLButtonElement>(".play").forEach((button) => {
+        button.addEventListener("click", () => {
+            player.src = button.dataset.audio!;
+            player.play();
+        });
+    });
+</script>
+
+<style>
+    .verb-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgb(0 60 90 / 0.12);
+    }
+    h2 {
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 1.5rem;
+    }
+    .picture {
+        display: block;
+        width: 75%;
+        height: auto;
+        margin: 0 auto 24px;
+    }
+    .play {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 24px;
+        border: 2px solid #2ea8e0;
+        border-radius: 50%;
+        background: white;
+        font-size: 1.4rem;
+        cursor: pointer;
+        color: #2ea8e0;
+        transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .play:hover { background: #2ea8e0; color: white; }
+    .play:active { transform: scale(0.93); }
+    .forms {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+        padding: 16px;
+        background: #d1fadf;
+        text-align: center;
+    }
+
+    dt {
+        font-size: 0.85rem;
+        color: #344054;
+    }
+    dd {
+        margin: 4px 0 0;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .info {
+        padding: 20px 24px 28px;
+        line-height: 1.5;
+        min-height: 72px;
+    }
+    h3 {
+        margin: 0;
+        font-size: 1rem;
+    }
+    .info p {
+        margin: 4px 0 0;
+        color: #475467;
+    }
+</style>

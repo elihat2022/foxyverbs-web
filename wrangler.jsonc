@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "foxyverbs-web",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "foxyverbs.elihat.com", "custom_domain": true }
+  ]
+}
